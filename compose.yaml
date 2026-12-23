@@ -5,6 +5,9 @@ services:
       - .env
     ports:
       - "8000:8000"
+    volumes:
+      - "C:/IT-Service-Test/source:/data/source:ro"
+      - "C:/IT-Service-Test/destination:/data/destination"
 
   telegram:
     build: .
