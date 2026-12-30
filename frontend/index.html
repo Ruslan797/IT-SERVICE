@@ -1,166 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>IT-Service Hamburg & Norderstedt</title>
-
-    <meta
-        name="description"
-        content="PC- und Laptop-Service in Hamburg und Norderstedt. Windows, Linux, SSD- und RAM-Upgrades, Datenübertragung, Datensicherung und Webdesign."
-    >
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IT-Service Hamburg · Norderstedt</title>
+    <meta name="description"
+        content="PC- und Laptop-Service, Datenübertragung und Webdesign in Hamburg und Norderstedt.">
     <link rel="stylesheet" href="style.css">
+    <script defer src="main.js"></script>
 </head>
 
 <body>
-
-    <header class="contact-info">
-        <div>
-            <strong>Jetzt anrufen</strong>
-            <a href="tel:+4916095070736">
-                +49 160 95 0707 36
-            </a>
-        </div>
-
-        <div>
-            <strong>Vor-Ort-Service</strong>
-            <span>Hamburg &amp; Norderstedt</span>
-        </div>
+    <header>
+        <div class="brand"><svg viewBox="0 0 32 26">
+                <rect x="4" y="2" width="24" height="17" rx="2" />
+                <path d="M1 23h30M13 13l-3-3 3-3m6 0 3 3-3 3" />
+            </svg>IT-Service</div>
+        <nav><a href="#services" data-ru="Услуги и цены">Leistungen &amp; Preise</a><a href="#projects"
+                data-ru="Проекты">Projekte</a></nav>
+        <div class="languages"><button lang="de" aria-pressed="true">DE</button><button lang="ru"
+                aria-pressed="false">RU</button></div>
     </header>
-
-
     <main>
-
-        <section class="brand">
-
-            <div class="laptop-icon">
-                <div class="laptop-screen"></div>
-                <div class="laptop-base"></div>
+        <div class="photo"><img src="images/TaskFlow_Hamburg.png" alt="">
+            <div class="caption">
+                <div class="city"><svg viewBox="0 0 24 24">
+                        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>Hamburg · Norderstedt</div>
+                <h1 data-ru="Компьютерная помощь и веб-дизайн">PC-Service &amp; Webdesign</h1>
             </div>
-
-            <h1>
-                IT-Service
-                <span>Hamburg · Norderstedt</span>
-            </h1>
-
-        </section>
-
-
-        <p class="services-line">
-            PC- &amp; Laptop-Service · Windows · Linux ·
-            Datenübertragung · SSD &amp; RAM Upgrade ·
-            Datensicherung · Webdesign
-        </p>
-
-
-        <section class="main-content">
-
-            <img
-                class="hero-image"
-                src="images/TaskFlow_Hamburg.png"
-                alt="IT-Service in Hamburg und Norderstedt"
-            >
-
-
-            <div class="service-section">
-
-                <h2>PC- &amp; Laptop-Service</h2>
-
-                <p>
-                    Schnelle und persönliche Hilfe bei
-                    Computerproblemen in Hamburg und Norderstedt.
-                </p>
-
-
-                <ul class="service-list">
-
-                    <li>Windows Installation &amp; Einrichtung</li>
-
-                    <li>Linux Installation &amp; Einrichtung</li>
-
-                    <li>SSD Upgrade &amp; Systemklon</li>
-
-                    <li>RAM Upgrade</li>
-
-                    <li>Datenübertragung auf neuen PC</li>
-
-                    <li>Datensicherung &amp; Backup</li>
-
-                    <li>PC- und Laptop-Diagnose</li>
-
-                    <li>Systemoptimierung</li>
-
-                    <li>Software &amp; Treiber Installation</li>
-
-                    </ul>
-
-                    <h2>Webdesign &amp; Hosting</h2>
-
-                    <p>
-                        Professionelle Websites für Selbstständige,
-                        kleine Unternehmen und Privatkunden
-                        in Hamburg und Norderstedt.
-                    </p>
-
-                <ul class="service-list">
-
-                    <li>Webdesign &amp; Website-Erstellung</li>
-
-                    <li>Domain &amp; Hosting</li>
-
-                    <li>Suchmaschinenoptimierung (SEO)</li>
-
-                    <li>Website-Wartung &amp; Betreuung</li>
-
-                </ul>
-
-
-                <div class="contact-buttons">
-
-                    <a
-                        class="contact-button"
-                        href="tel:+4916095070736"
-                    >
-                        Jetzt anrufen
-                    </a>
-
-                    <a
-                        class="contact-button"
-                        href="mailto:it.hamburg.norderstedt@gmail.com"
-                    >
-                        ✉ E-Mail schreiben
-                    </a>
-
-
-                    <!-- Telegram-Link später einsetzen -->
-                    <a
-                        class="contact-button telegram-button"
-                        href="https://t.me/HamburgNorderstedtITBot"
-                    >
-                        Anfrage über Telegram
-                    </a>
-
-                </div>
-
+        </div>
+        <section>
+            <div class="tag" data-ru="Выезд к клиенту">Vor-Ort-Service</div>
+            <h2 data-ru="Чем могу помочь?">Wie kann ich helfen?</h2>
+            <ul>
+                <li data-ru="Диагностика ПК и ноутбуков">PC- &amp; Laptop-Diagnose</li>
+                <li data-ru="Установка Windows и Linux">Windows &amp; Linux einrichten</li>
+                <li data-ru="Установка SSD и оперативной памяти">SSD &amp; RAM aufrüsten</li>
+                <li data-ru="Перенос данных и резервные копии">Datenübertragung &amp; Backup</li>
+                <li data-ru="Создание и поддержка сайтов">Webdesign &amp; Hosting</li>
+            </ul>
+            <a class="primary" href="#services"><span data-ru="Услуги и цены">Leistungen &amp; Preise</span>
+                <span>→</span></a>
+            <div class="label" data-ru="Связаться со мной">Direkter Kontakt</div>
+            <div class="contacts">
+                <a href="tel:+4916095070736"><svg viewBox="0 0 24 24">
+                        <path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q5 18 3 7q-1-4 1-4Z" />
+                    </svg>+49 160 95 0707 36</a>
+                <a href="https://t.me/HamburgNorderstedtITBot" target="_blank" rel="noopener noreferrer"><svg
+                        viewBox="0 0 24 24" style="fill:#52bbff;stroke:none">
+                        <path d="M2 11 21 3q2-1 1 3l-3 14q-.5 2-3 0l-6-5 8-8-11 7-5-1q-2-1 0-2" />
+                    </svg>Telegram</a>
+                <a href="mailto:it.hamburg.norderstedt@gmail.com"><svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="3" />
+                        <path d="m3 6 9 7 9-7" />
+                    </svg><span data-ru="Эл. почта">E-Mail</span></a>
             </div>
-
         </section>
-
     </main>
-
-
-    <footer>
-        <p>
-            IT-Service Hamburg &amp; Norderstedt
-        </p>
-
-        <nav>
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-        </nav>
-    </footer>
-
+    <footer><span>IT-Service Hamburg · Norderstedt</span><a href="#impressum" data-ru="Реквизиты">Impressum</a><a
+            href="#datenschutz" data-ru="Конфиденциальность">Datenschutz</a></footer>
+    <dialog aria-labelledby="heading">
+        <header>
+            <h2 id="heading"></h2><button id="close">×</button>
+        </header>
+        <article></article>
+    </dialog>
 </body>
+
 </html>

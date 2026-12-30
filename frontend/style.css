@@ -1,345 +1,453 @@
-/* =========================
-   Base
-   ========================= */
-
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing: border-box
+}
+
+:root {
+    --gold: #ffaf42;
+    --line: #344452;
+    --muted: #b6c5d3;
+    color-scheme: dark;
+    background: #101b25;
+    color: #fafcff;
+    font: 16px/1.45 "Segoe UI", Arial, sans-serif
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #17212b;
-    color: #ffffff;
-    line-height: 1.5;
-}
-
-a {
-    color: inherit;
-}
-
-
-/* =========================
-   Header
-   ========================= */
-
-.contact-info {
-    display: flex;
-    justify-content: flex-end;
-    gap: 40px;
-    padding: 10px 40px 0;
-}
-
-.contact-info div {
+    margin: auto;
+    width: min(93%, 1680px);
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
+    justify-content: center
 }
 
-.contact-info strong {
-    color: #e59a3a;
+header,
+nav,
+footer,
+.brand,
+.languages,
+.city,
+.contacts a,
+.primary,
+.tag,
+.label {
+    display: flex;
+    align-items: center
 }
 
-.contact-info a,
-.contact-info span {
-    font-size: 18px;
+header,
+footer {
+    gap: clamp(16px, 3vw, 54px);
+    padding: clamp(14px, 3vh, 36px) 0
 }
-
-
-/* =========================
-   Brand
-   ========================= */
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-
-    padding: 0 40px;
-    margin-top: -35px;
+    font-size: clamp(23px, 2vw, 34px);
+    font-weight: 750;
+    gap: 12px;
+    letter-spacing: -.04em
 }
 
-.brand h1 {
-    font-size: 34px;
+svg {
+    width: 1.28em;
+    height: 1.28em;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round
 }
 
-.brand h1 span {
-    color: #e59a3a;
+.brand svg {
+    width: 1.55em
 }
 
-
-/* =========================
-   Laptop logo
-   ========================= */
-
-.laptop-icon {
-    width: 65px;
-    flex-shrink: 0;
+nav {
+    margin-left: auto;
+    gap: 3vw;
+    font-weight: 600
 }
 
-.laptop-screen {
-    width: 55px;
-    height: 36px;
-
-    border: 4px solid #e59a3a;
-    border-radius: 5px;
+a,
+button {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer
 }
 
-.laptop-base {
-    width: 65px;
-    height: 4px;
-
-    margin-top: 5px;
-
-    background-color: #e59a3a;
-    border-radius: 4px;
+a:hover {
+    color: var(--gold)
 }
 
-
-/* =========================
-   Services headline
-   ========================= */
-
-.services-line {
-    padding: 10px 40px 0;
-    font-size: 17px;
-}
-
-
-/* =========================
-   Main content
-   ========================= */
-
-.main-content {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 40px;
-
-    padding: 8px 40px 10px;
-}
-
-
-/* =========================
-   Hero image
-   ========================= */
-
-.hero-image {
-    width: 68%;
-
-    height: calc(100vh - 245px);
-    min-height: 480px;
-
-    object-fit: cover;
-
+.languages {
+    border: 1px solid var(--line);
     border-radius: 10px;
+    padding: 3px
 }
 
-
-/* =========================
-   Service card
-   ========================= */
-
-.service-section {
-    flex: 1;
-
-    background-color: #243342;
-
-    padding: 28px 35px;
-
-    border-radius: 12px;
+button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 14px;
+    font-weight: bold
 }
 
-.service-section h2 {
-    color: #e59a3a;
-
-    font-size: 28px;
-
-    margin-bottom: 12px;
+button:hover,
+.contacts a:hover {
+    background: #304459
 }
 
-.service-section p {
-    margin-bottom: 18px;
+button[aria-pressed=true],
+.primary {
+    background: var(--gold);
+    color: #111c26
 }
 
-
-/* =========================
-   Service list
-   ========================= */
-
-.service-list {
-    list-style: none;
-
-    margin-bottom: 18px;
+main {
+    display: grid;
+    grid-template-columns: 1.85fr minmax(375px, 1fr);
+    gap: clamp(16px, 2vw, 34px);
+    min-height: min(78svh, 48vw);
+    font-size: clamp(16px, 1.15vw, 21px)
 }
 
-.service-list li {
-    margin-bottom: 6px;
+.photo,
+section,
+dialog {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1d2c3b
 }
 
-.service-list li::before {
-    content: "✓";
-
-    color: #e59a3a;
-
-    font-weight: bold;
-
-    margin-right: 10px;
+.photo {
+    position: relative
 }
 
+img,
+.caption {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
 
-/* =========================
-   Contact buttons
-   ========================= */
+.caption {
+    background: linear-gradient(transparent 48%, #07111bf5);
+    display: flex;
+    justify-content: end;
+    flex-direction: column;
+    padding: 4.7%
+}
 
-.contact-buttons {
+.city {
+    gap: 8px;
+    font-weight: 600
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0
+}
+
+h1 {
+    font-size: clamp(32px, 3.55vw, 66px);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin-top: .25em;
+    text-wrap: balance
+}
+
+section {
+    padding: clamp(22px, 2.2vw, 42px);
     display: flex;
     flex-direction: column;
-
-    gap: 12px;
+    justify-content: space-evenly;
+    gap: clamp(10px, 1.7vh, 24px)
 }
 
-.contact-button {
-    display: block;
+.tag,
+.label {
+    font-size: .76em;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--gold);
+    gap: 12px
+}
 
-    padding: 14px 20px;
+.tag:before,
+.label:after {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor
+}
 
-    background-color: #e59a3a;
-    color: #17212b;
+h2 {
+    font-size: 1.85em;
+    line-height: 1.12;
+    letter-spacing: -.035em
+}
 
-    border-radius: 7px;
+ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: clamp(6px, 1.1vh, 15px)
+}
 
-    text-align: center;
-    text-decoration: none;
+li {
+    display: flex;
+    gap: 12px
+}
 
+li:before {
+    content: '✓';
     font-weight: bold;
-
-    transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
+    color: var(--gold)
 }
 
-.contact-button:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+.primary,
+.contacts a {
+    border-radius: 10px;
+    padding: .78em 1em;
+    font-weight: 650;
+    justify-content: center;
+    gap: 10px
 }
 
-.telegram-button {
-    background-color: #229ED9;
-    color: #ffffff;
+.primary {
+    justify-content: space-between;
+    margin-top: .3em
 }
 
-.telegram-button:hover {
-    background-color: #1b8fc4;
-    opacity: 1;
+.primary span+span {
+    font-size: 1.5em;
+    line-height: 1
 }
 
+.primary:hover {
+    background: #ffc36a;
+    color: #111c26
+}
 
-/* =========================
-   Footer
-   ========================= */
+.label {
+    color: var(--muted);
+    margin-top: .7em
+}
+
+.label:after {
+    flex: 1;
+    background: var(--line);
+    height: 1px
+}
+
+.contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: .95em
+}
+
+.contacts a {
+    border: 1px solid #435665;
+    padding: .68em .25em
+}
+
+.contacts a:first-child {
+    grid-column: span 2
+}
 
 footer {
-    display: flex;
+    color: var(--muted);
+    font-size: 14px;
+    gap: 22px
+}
 
+footer span {
+    margin-right: auto
+}
+
+dialog {
+    padding: 0;
+    border: 1px solid var(--line);
+    width: min(760px, 94%);
+    max-height: 88svh;
+    overflow: auto;
+    color: inherit
+}
+
+dialog::backdrop {
+    background: #030e19ca;
+    backdrop-filter: blur(5px)
+}
+
+dialog header {
+    background: #1d2c3b;
+    position: sticky;
+    top: 0;
+    padding: 18px 5%;
     justify-content: space-between;
-    align-items: center;
-
-    padding: 8px 40px 12px;
-
-    margin-top: 5px;
+    border-bottom: 1px solid var(--line)
 }
 
-footer nav {
+#close {
+    font-size: 24px;
+    line-height: 1.2
+}
+
+article {
+    padding: 0 5% 28px;
+    overflow-wrap: anywhere
+}
+
+h3 {
+    margin: 24px 0 8px;
+    color: var(--gold)
+}
+
+p,
+small {
+    color: var(--muted);
+    display: block
+}
+
+article p {
+    margin: 14px 0
+}
+
+article a {
+    color: var(--gold);
+    text-decoration: underline
+}
+
+.row {
     display: flex;
-    gap: 20px;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line)
 }
 
-footer a {
-    color: #e59a3a;
+b {
+    white-space: nowrap;
+    color: var(--gold)
 }
 
+html:has(dialog[open]) {
+    overflow: hidden
+}
 
-/* =========================
-   Mobile
-   ========================= */
-
-@media (max-width: 900px) {
-
-    .contact-info div:nth-child(2) {
-        display: none;
+@media(max-height:740px) and (min-width:851px) {
+    section {
+        padding: 18px 24px;
+        gap: 8px
     }
 
-    .contact-info {
-        
-        justify-content: flex-start;
+    main {
+        font-size: 16px
+    }
 
+    ul {
+        gap: 5px
+    }
+
+    header,
+    footer {
+        padding: 12px 0
+    }
+
+    .contacts a {
+        padding: .52em
+    }
+
+    .primary {
+        padding: .6em 1em
+    }
+}
+
+@media(max-width:850px) {
+    body {
+        max-width: 620px
+    }
+
+    header {
         flex-wrap: wrap;
-
-        gap: 20px;
-
-        padding: 20px;
+        justify-content: space-between;
+        gap: 10px
     }
 
-    .contact-button {
-    font-size: 16px;
-    padding: 12px 10px;
+    nav {
+        order: 3;
+        margin: 0;
+        width: 100%;
+        justify-content: space-between;
+        font-size: 15px
+    }
+
+    main {
+        grid-template-columns: 100%;
+        gap: 12px
+    }
+
+    .photo {
+        height: clamp(150px, 27svh, 300px)
+    }
+
+    .caption {
+        background: linear-gradient(transparent 20%, #07111bea)
+    }
+
+    h1 {
+        font-size: clamp(25px, 6vw, 36px)
+    }
+
+    .city {
+        font-size: 14px
+    }
+
+    section {
+        padding: 18px;
+        gap: 10px
+    }
+
+    h2 {
+        font-size: 1.5em
+    }
+
+    ul {
+        gap: 4px;
+        font-size: 15px
+    }
+
+    .tag,
+    .label {
+        display: none
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px
+    }
+
+    footer span {
+        width: 100%
     }
 
     .brand {
-        padding: 10px 20px;
-
-        margin-top: 0;
+        gap: 6px;
+        font-size: 21px
     }
 
-
-    .brand h1 {
-        font-size: 26px;
-    }
-
-
-    .brand h1 span {
-        display: block;
-    }
-
-
-    .services-line {
-    padding-top: 5px;
-    padding-bottom: 8px;
-    }
-
-
-    .main-content {
-    flex-direction: column;
-    gap: 12px;
-    padding: 5px 20px 15px;
-    }
-
-    .hero-image {
-        width: 100%;
-
-        height: auto;
-        min-height: 0;
-
-        max-width: none;
-    }
-
-
-    .service-section {
-        width: 100%;
-        padding: 20px;
-    }
-
-
-    footer {
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 15px;
-
-        padding: 20px;
-
-        margin-top: 0;
+    button {
+        padding: 7px 9px
     }
 }
